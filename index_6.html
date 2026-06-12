@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chris Tholstrup | Management Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #0D1B2A;
+    --cream:    #F7F4EF;
+    --gold:     #B8964E;
+    --gold-lt:  #D4AC62;
+    --grey:     #8A8F99;
+    --mid:      #2D3A4A;
+    --line:     rgba(184,150,78,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.4rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 10rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  /* diagonal slash — the signature motif */
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 55vw; height: 130vh;
+    background: linear-gradient(135deg, transparent 40%, rgba(184,150,78,0.05) 40%, rgba(184,150,78,0.08) 60%, transparent 60%);
+    transform: skewX(-12deg);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2.5rem; height: 1px;
+    background: var(--gold);
+  }
+  .hero-headline {
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    max-width: 14ch;
+    margin-bottom: 2rem;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--grey);
+    max-width: 46ch;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .btn-primary {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-lt); }
+  .btn-ghost {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid rgba(247,244,239,0.2);
+    color: var(--cream);
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--cream); }
+
+  /* credentials strip */
+  .hero-creds {
+    position: absolute;
+    bottom: 3.5rem; right: 4rem;
+    display: flex; gap: 2.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .hero-creds span strong {
+    display: block;
+    font-size: 1.6rem;
+    font-family: 'Cormorant Garant', serif;
+    font-weight: 300;
+    letter-spacing: 0;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ── SECTION BASE ────────────────────────────────── */
+  section { padding: 7rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.8rem; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 300;
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  /* ── WHAT I DO ───────────────────────────────────── */
+  #services { background: var(--ink); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .service-card {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.3s;
+  }
+  .service-card:hover { background: rgba(184,150,78,0.04); }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .service-card p {
+    font-size: 0.875rem;
+    color: var(--grey);
+    line-height: 1.75;
+  }
+
+  /* ── HOW I WORK ──────────────────────────────────── */
+  #approach {
+    background: #0a1520;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .approach-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    max-width: 1200px;
+  }
+  .approach-lead {
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--cream);
+    margin-top: 1rem;
+  }
+  .approach-lead strong {
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .principles { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+  .principle {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .principle:last-child { border-bottom: 1px solid var(--line); }
+  .principle-num {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 300;
+    padding-top: 0.1rem;
+  }
+  .principle h4 {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .principle p { font-size: 0.875rem; color: var(--grey); line-height: 1.75; }
+
+  /* ── WHO I WORK WITH ─────────────────────────────── */
+  #clients { background: var(--ink); }
+  .clients-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    max-width: 1200px;
+    margin-top: 3rem;
+  }
+  .clients-intro {
+    font-size: 1rem;
+    color: var(--grey);
+    line-height: 1.8;
+  }
+  .clients-intro p + p { margin-top: 1.2rem; }
+  .trigger-list { list-style: none; margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0; }
+  .trigger-list li {
+    padding: 1.1rem 0 1.1rem 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--grey);
+    position: relative;
+    line-height: 1.5;
+  }
+  .trigger-list li:last-child { border-bottom: 1px solid var(--line); }
+  .trigger-list li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+  .sector-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    color: var(--grey);
+    padding: 0.4rem 0.9rem;
+  }
+  .affiliations {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .affiliations h4 {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .aff-items { display: flex; flex-direction: column; gap: 0.5rem; }
+  .aff-item {
+    font-size: 0.82rem;
+    color: var(--grey);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .aff-item::before {
+    content: '';
+    width: 0.4rem; height: 0.4rem;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────── */
+  #about {
+    background: #0a1520;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+    max-width: 1200px;
+  }
+  .about-left {}
+  .bio-block {
+    font-size: 0.95rem;
+    color: var(--grey);
+    line-height: 1.85;
+  }
+  .bio-block p + p { margin-top: 1.1rem; }
+  .bio-block strong { color: var(--cream); font-weight: 500; }
+  .career-timeline { margin-top: 3rem; }
+  .career-timeline h4 {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+  .timeline-item:last-child { border-bottom: 1px solid var(--line); }
+  .t-year { color: var(--gold); font-family: 'Cormorant Garant', serif; font-size: 0.95rem; }
+  .t-role { color: var(--cream); margin-bottom: 0.2rem; font-weight: 500; }
+  .t-org { color: var(--grey); }
+  .about-right {}
+  .about-photo-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    margin-bottom: 2.8rem;
+    overflow: hidden;
+  }
+  /* deep split-tone duotone: shadow=ink, highlight=gold */
+  .about-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(184,150,78,0.22) 0%,
+      transparent 35%,
+      rgba(13,27,42,0.72) 100%
+    );
+    mix-blend-mode: multiply;
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* bold diagonal slash across the corner */
+  .about-photo-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--gold);
+    z-index: 3;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 40% 100%);
+  }
+  .about-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    filter: grayscale(100%) contrast(1.3) brightness(0.85);
+    transform: scale(1.04);
+    transition: transform 0.6s ease, filter 0.5s ease;
+  }
+  .about-photo-wrap:hover .about-photo {
+    filter: grayscale(0%) contrast(1.1) brightness(0.95) saturate(0.7);
+    transform: scale(1.0);
+  }
+  /* grain texture overlay for print/editorial feel */
+  .about-photo-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+  /* name label — offset bottom-left like a photo caption */
+  .about-photo-label {
+    position: absolute;
+    bottom: 0; left: 0;
+    z-index: 4;
+    padding: 2.5rem 1.4rem 1.2rem;
+    background: linear-gradient(to top, rgba(13,27,42,0.9) 0%, transparent 100%);
+    width: 100%;
+    pointer-events: none;
+  }
+  .about-photo-label span {
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+  .about-photo-label strong {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2.5rem;
+    background: rgba(184,150,78,0.04);
+    margin-bottom: 3rem;
+  }
+  .quote-block blockquote {
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--cream);
+  }
+  .edu-creds { margin-bottom: 2.5rem; }
+  .edu-creds h4,
+  .personal-h4 {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .cred-row {
+    display: flex; justify-content: space-between;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+  .cred-row:last-child { border-bottom: 1px solid var(--line); }
+  .cred-inst { color: var(--cream); }
+  .cred-qual { color: var(--grey); }
+  .personal-grid {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .personal-chip {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(184,150,78,0.08);
+    color: var(--gold);
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(184,150,78,0.2);
+  }
+
+  /* ── CONTACT ─────────────────────────────────────── */
+  #contact { background: var(--ink); text-align: center; }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  .contact-inner .section-title { margin-bottom: 1rem; }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Cormorant Garant', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.3rem;
+    margin-bottom: 3rem;
+    transition: border-color 0.2s;
+  }
+  .contact-email:hover { border-color: var(--gold); }
+  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+  .c-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 0.6rem 1.4rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .c-link:hover { color: var(--gold); border-color: rgba(184,150,78,0.4); }
+
+  /* ── RECOMMENDATIONS ─────────────────────────────── */
+  #recommendations {
+    background: var(--ink);
+    border-top: 1px solid var(--line);
+  }
+  .rec-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .rec-intro-text { max-width: 44ch; }
+  .rec-source {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--grey);
+    display: flex; align-items: center; gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .rec-source::before {
+    content: '';
+    width: 1.2rem; height: 1px;
+    background: var(--grey);
+  }
+  .rec-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .rec-card {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 2.8rem 2.2rem 2.4rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .rec-card::before {
+    content: '\201C';
+    position: absolute;
+    top: 1.6rem; left: 2rem;
+    font-family: 'Cormorant Garant', serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+  .rec-pull {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.18rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    flex: 1;
+    padding-top: 1.2rem;
+  }
+  .rec-full {
+    font-size: 0.82rem;
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+    display: none;
+  }
+  .rec-toggle {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: opacity 0.2s;
+  }
+  .rec-toggle:hover { opacity: 0.7; }
+  .rec-toggle-icon { font-style: normal; display: inline-block; transition: transform 0.2s; }
+  .rec-toggle.open .rec-toggle-icon { transform: rotate(45deg); }
+  .rec-meta { margin-top: auto; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .rec-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.02em;
+  }
+  .rec-title {
+    font-size: 0.75rem;
+    color: var(--grey);
+    line-height: 1.4;
+  }
+  .rec-context {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(184,150,78,0.6);
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .rec-cards { grid-template-columns: 1fr; }
+    .rec-intro { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── PARTNERSHIPS ────────────────────────────────── */
+  #partnerships {
+    background: #0a1520;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 5rem 4rem;
+  }
+  .partnerships-inner {
+    max-width: 1200px;
+  }
+  .partnerships-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .partnerships-sub {
+    font-size: 0.88rem;
+    color: var(--grey);
+    max-width: 44ch;
+    line-height: 1.7;
+  }
+  .partner-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .partner-card {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 3rem 2.5rem;
+    text-decoration: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 200px;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .partner-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .partner-card:hover { background: rgba(184,150,78,0.04); }
+  .partner-card:hover::after { width: 100%; }
+  .partner-logo {
+    height: 52px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    margin-bottom: 1.5rem;
+    filter: invert(1) brightness(0.85);
+    transition: filter 0.2s;
+  }
+  .partner-card:hover .partner-logo {
+    filter: invert(1) brightness(1) sepia(0.4) saturate(3) hue-rotate(5deg);
+  }
+  .partner-logo--conduit {
+    filter: none;
+    border-radius: 2px;
+  }
+  .partner-card:hover .partner-logo--conduit {
+    filter: brightness(1.1);
+  }
+  .partner-wordmark {
+    font-family: 'Cormorant Garant', serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+  .partner-card:hover .partner-wordmark { color: var(--gold); }
+  .partner-wordmark sup {
+    font-size: 0.55em;
+    letter-spacing: 0.1em;
+    vertical-align: super;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  .partner-desc {
+    font-size: 0.78rem;
+    color: var(--grey);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+  .partner-link-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .partner-card:hover .partner-link-label { gap: 0.7rem; }
+
+  @media (max-width: 900px) {
+    #partnerships { padding: 5rem 1.5rem; }
+    .partner-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(138,143,153,0.5);
+    text-transform: uppercase;
+  }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--grey); }
+
+  /* ── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 8rem 1.5rem 5rem; }
+    .hero-creds { position: static; margin-top: 4rem; flex-wrap: wrap; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .approach-inner,
+    .clients-layout,
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Chris <span>Tholstrup</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">What I Do</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#recommendations">Recommendations</a></li>
+    <li><a href="#partnerships">Partnerships</a></li>
+    <li><a href="blog.html">Insights</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <h1 class="hero-headline">Plot your course. <em>Execute</em> with conviction.</h1>
+    <p class="hero-sub">Over 20 years helping management teams navigate change — launching products, raising capital, evaluating markets, and building the structures needed to reach their potential.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">What I Do</a>
+      <a href="#about" class="btn-ghost">About Chris</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- WHAT I DO -->
+<section id="services">
+  <p class="section-eyebrow">What I Do</p>
+  <h2 class="section-title">Strategy that is<br><em>built to be executed</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <p class="service-icon">01</p>
+      <h3>Business Planning</h3>
+      <p>Robust, actionable operating plans that your team owns and is ready to run from day one — not slides that gather dust.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-icon">02</p>
+      <h3>Market &amp; Product Strategy</h3>
+      <p>Quantifying your differentiation and designing the go-to-market approach that converts it into defensible revenue.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-icon">03</p>
+      <h3>Sales Strategy</h3>
+      <p>Developing processes to qualify, access and acquire the right customers and partners — with measurable pipeline outcomes.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-icon">04</p>
+      <h3>Fundraising &amp; M&amp;A</h3>
+      <p>Deep expertise in financing transactions — corporate VC, project finance, distressed M&amp;A, and investor-ready narratives.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-icon">05</p>
+      <h3>Marketing</h3>
+      <p>Creating compelling stories packaged into content that actually reaches the people who need to hear it.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-icon">06</p>
+      <h3>Leadership Coaching</h3>
+      <p>Working with management teams to define clear objectives, align on action plans, and build continuous improvement into the culture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section id="approach">
+  <div class="approach-inner">
+    <div>
+      <p class="section-eyebrow">Approach</p>
+      <h2 class="section-title">How I <em>work</em></h2>
+      <p class="approach-lead">My process starts with <strong>you</strong>. I work hands-on with your team — never recycling templates or leaving you with a spreadsheet and a shrug.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <span class="principle-num">I</span>
+        <div>
+          <h4>Data-Driven Foundation</h4>
+          <p>Input from your team, partners, customers, and the wider industry builds a complete, honest picture of your business's potential — and what has to change to reach it.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle-num">II</span>
+        <div>
+          <h4>Partnership, Not Assignment</h4>
+          <p>I get involved across every part of the business that matters. You keep focus on your priorities while I hold the bigger picture — and that relationship doesn't end at delivery.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle-num">III</span>
+        <div>
+          <h4>Finance-Led Rigour</h4>
+          <p>From marketing content to board presentations, every output is held to the same standard: financially grounded, defensible, and tested before it's trusted.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="principle-num">IV</span>
+        <div>
+          <h4>Committed to Execution</h4>
+          <p>The work is not done when the document is delivered. It is done when your business is moving toward its potential — and the team has the capability to keep going.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-title">Chris</h2>
+      <div class="bio-block">
+        <p>Over more than two decades, I have guided management teams through periods of significant change — launching new products, evaluating market opportunities, raising capital, and building the business structures and processes needed to realise their potential.</p>
+        <p>Drop me in anywhere and I will thrive. Industry experience includes education, renewable energy, smart buildings, packaging and semiconductors.</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-photo-wrap">
+        <img src="profile.jpg" alt="Chris Tholstrup" class="about-photo" />
+        <div class="about-photo-grain"></div>
+        <div class="about-photo-label">
+          <span>Management Consulting</span>
+          <strong>Chris Tholstrup</strong>
+        </div>
+      </div>
+      <div class="quote-block">
+        <blockquote>"My advice is tested, trusted, and ready to be executed upon. I bring the same finance-driven rigour to developing marketing content as I do to coaching business leaders."</blockquote>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section id="recommendations">
+  <div class="rec-intro">
+    <div class="rec-intro-text">
+      <p class="section-eyebrow">Recommendations</p>
+      <h2 class="section-title">What colleagues <em>say</em></h2>
+    </div>
+    <span class="rec-source">Via LinkedIn</span>
+  </div>
+  <div class="rec-cards">
+
+    <!-- Card 1 -->
+    <div class="rec-card">
+      <p class="rec-pull">"In the space of two days, he made us a financial model and deck that gave us credibility and a platform to build upon."</p>
+
+      <div class="rec-meta">
+        <p class="rec-name">CEO, Energy Technology Startup</p>
+        <p class="rec-title">First-time founder, cleantech &amp; energy efficiency sector</p>
+        <p class="rec-context">Client · 2.5 year engagement</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="rec-card">
+      <p class="rec-pull">"Chris gives it his all and does great work to build community — as both a business person and a human."</p>
+
+      <div class="rec-meta">
+        <p class="rec-name">Chicago Booth Alumni Network</p>
+        <p class="rec-title">Fellow MBA alumni, SF Bay Area chapter</p>
+        <p class="rec-context">Peer · Club leadership &amp; community building</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="rec-card">
+      <p class="rec-pull">"He goes above and beyond, consistently exceeding expectations with his attention to detail and high-level strategic thinking."</p>
+
+      <div class="rec-meta">
+        <p class="rec-name">Senior Colleague, Solar &amp; Energy Sector</p>
+        <p class="rec-title">Collaborated at Q.CELLS &amp; Lithium market projects</p>
+        <p class="rec-context">Colleague · Two separate engagements</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section id="partnerships">
+  <div class="partnerships-inner">
+    <div class="partnerships-header">
+      <div>
+        <p class="section-eyebrow">Partnerships &amp; Networks</p>
+        <h2 class="section-title">Part of something <em>larger</em></h2>
+      </div>
+      <p class="partnerships-sub">Affiliated with a select group of organisations that share a commitment to rigorous thinking, responsible business, and meaningful impact.</p>
+    </div>
+    <div class="partner-row">
+
+      <a href="https://www.kainosconsulting.com" target="_blank" rel="noopener" class="partner-card">
+        <div>
+        <img src="logo-kainos.png" alt="Kainos Consulting, LLC" class="partner-logo" />
+          <p class="partner-desc">A global network of seasoned consultants specialising in operations, finance, sales, marketing, and technology. Chris has been a Senior Consultant since 2010.</p>
+        </div>
+        <span class="partner-link-label">kainosconsulting.com →</span>
+      </a>
+
+      <a href="https://www.toptierimpact.com" target="_blank" rel="noopener" class="partner-card">
+        <div>
+        <img src="logo-tti.jpg" alt="Top Tier Impact" class="partner-logo" />
+          <p class="partner-desc">A global network for impact investors and entrepreneurs committed to shaping a regenerative economy. Connecting capital with ventures that create lasting change.</p>
+        </div>
+        <span class="partner-link-label">toptierimpact.com →</span>
+      </a>
+
+      <a href="https://www.theconduit.com" target="_blank" rel="noopener" class="partner-card">
+        <div>
+        <img src="logo-conduit.png" alt="The Conduit" class="partner-logo partner-logo--conduit" />
+          <p class="partner-desc">A London-based private members' club and community for people committed to creating positive change — bringing together entrepreneurs, investors, and changemakers.</p>
+        </div>
+        <span class="partner-link-label">theconduit.com →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow" style="justify-content:center;">Get in Touch</p>
+    <h2 class="section-title">Let's talk about <em>working together</em></h2>
+    <p class="contact-sub">Whether you're at an inflection point, building toward a raise, or simply want a rigorous perspective on your strategy — I'd welcome the conversation.</p>
+    <a href="mailto:contact@kainosconsulting.uk" class="contact-email">contact@kainosconsulting.uk</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Christopher Tholstrup</span>
+  <span><a href="mailto:contact@kainosconsulting.uk">contact@kainosconsulting.uk</a></span>
+  <span>London, UK</span>
+</footer>
+
+<script>
+  // Recommendations expand/collapse
+  function toggleRec(btn) {
+    const card = btn.closest('.rec-card');
+    const full = card.querySelector('.rec-full');
+    const icon = btn.querySelector('.rec-toggle-icon');
+    const isOpen = btn.classList.contains('open');
+    if (isOpen) {
+      full.style.display = 'none';
+      btn.classList.remove('open');
+      btn.innerHTML = '<span class="rec-toggle-icon">+</span> Read full recommendation';
+    } else {
+      full.style.display = 'block';
+      btn.classList.add('open');
+      btn.innerHTML = '<span class="rec-toggle-icon" style="transform:rotate(45deg);display:inline-block">+</span> Close';
+    }
+  }
+
+  // Subtle nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '0.75rem 4rem';
+    } else {
+      nav.style.padding = '1.25rem 4rem';
+    }
+  });
+</script>
+</body>
+</html>
